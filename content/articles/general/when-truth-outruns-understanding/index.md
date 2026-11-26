@@ -2,21 +2,21 @@
 title: "When Truth Outruns Understanding"
 slug: "when-truth-outruns-understanding"
 date: 2026-11-26T00:00:00+03:30
-description: "The AI-assisted proof of the Riemann hypothesis raises a question about the difference between verifying a result and understanding why it holds."
+description: "What happens when the truths we can establish exceed our capacity to understand them?"
 dek: "What happens when the truths we can establish exceed our capacity to understand them?"
 articleType: "general"
 topics: ["Mathematics", "Philosophy of Mathematics", "Riemann Hypothesis"]
 cover:
   image: "zeta-zeros.png"
   alt: "A heat map of the Riemann zeta function with five gold markers along the dashed critical line."
-  caption: "The first five nontrivial zeros with positive imaginary part, marked in gold, lie on the critical line Re(s) = ½. Color represents the logarithm of the zeta function’s magnitude. The image illustrates the location of these five zeros."
+  caption: "The first five nontrivial zeros with positive imaginary part, marked in gold, lie on the critical line Re(s) = ½. Color represents the logarithm of the zeta function’s magnitude. Numerical illustration, not a depiction of the proof."
 draft: false
 toc: false
 ---
 
-For more than a century and a half, mathematicians have pursued a peculiar kind of order hidden within the prime numbers. Generations of researchers have approached the same problem from different directions, developing entire branches of mathematics in the process. Some have devoted much of their working lives to it. On November 20, 2026, [Levent Alpöge announced a proof of the Riemann hypothesis developed with the AI system Claude](https://www.quantamagazine.org/updates/transformation/). The form in which the answer arrived was itself remarkable.
+For more than a century and a half, mathematicians have pursued a peculiar kind of order hidden within the prime numbers. Generations of researchers have approached the same problem from different directions, developing entire branches of mathematics in the process. Some have devoted much of their working lives to it. Now, [a proof of the Riemann hypothesis has emerged through a collaboration with artificial intelligence](https://www.quantamagazine.org/updates/transformation/). The remarkable thing is not only that the conjecture appears to have been settled, but also the form in which the answer arrived.
 
-The original release consisted of roughly 17 million lines of Lean code. The [Lean FRO and Mathlib Initiative confirmed](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) that independent proof checkers validated the argument and that it establishes the standard statement of the hypothesis. As of November 26, 2026, [the Clay Mathematics Institute still lists the prize problem as active](https://www.claymath.org/millennium/riemann-hypothesis/), and efforts to develop a human-readable understanding of the argument are underway.
+Rather than a conventional mathematical paper, the original release consisted of roughly 17 million lines of formal code. [Independent proof-checking systems have verified its logical validity](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) against the standard mathematical statement. As of November 26, 2026, the conjecture remains an active problem on the [official Millennium Prize list](https://www.claymath.org/millennium-problems/), and efforts to develop a human-readable understanding of the argument are underway.
 
 The hypothesis concerns the distribution of prime numbers. It asserts that all the nontrivial zeros of the Riemann zeta function lie along a single line in the complex plane, where the real part is exactly one-half. This geometric restriction has profound consequences for how far the distribution of primes can deviate from its expected pattern.
 
@@ -28,7 +28,7 @@ There is a difference between a proof that establishes a result and one that rev
 
 The argument does more than establish a fact about infinity. It makes the fact inevitable. No amount of counting primes could produce the same kind of knowledge. Once we understand the argument, we cannot look at the primes in quite the same way again. Perhaps the deepest value of a proof lies in this transformation: the new structure it makes visible in the mind of the person who understands it.
 
-In his 1994 essay [*On Proof and Progress in Mathematics*](https://arxiv.org/abs/math/9404236), the Fields Medalist William Thurston offered a different way of measuring mathematical progress, placing the advancement of human understanding at the center of the discipline. What matters, on this view, is not merely how many theorems we accumulate, but how our ability to think about mathematics changes as a result.
+In 1994, the Fields Medalist [William Thurston offered a different way of measuring mathematical progress](https://arxiv.org/abs/math/9404236), placing the advancement of human understanding at the center of the discipline. What matters, on this view, is not merely how many theorems we accumulate, but how our ability to think about mathematics changes as a result.
 
 This is not an argument against formal proof. A machine-checked argument can establish a result without any one person following every step. Its length does not imply that it lacks a beautiful idea. But verification and explanation are different achievements. A proof can be logically complete while the ideas that would make it illuminating remain difficult to identify.
 
