@@ -4,7 +4,7 @@
   <header class="article-header">
     <h1>{{ .Title }}</h1>
     {{ with .Params.dek }}<p class="article-dek">{{ . }}</p>{{ else }}{{ with .Description }}<p class="article-dek">{{ . }}</p>{{ end }}{{ end }}
-    <p class="article-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time> <span aria-hidden="true">·</span> {{ .ReadingTime }} min read</p>
+    <p class="article-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>{{ if not .Params.manuscript }} <span aria-hidden="true">·</span> {{ .ReadingTime }} min read{{ end }}</p>
     {{ partial "article-topics.html" . }}
   </header>
   {{ if and (eq $kind "general") .Params.cover.image }}
@@ -13,10 +13,23 @@
   {{ end }}
   {{ if eq $kind "specialized" }}
     {{ with .Params.abstract }}<section class="abstract" aria-labelledby="abstract-title"><h2 id="abstract-title">Abstract</h2><p>{{ . }}</p></section>{{ end }}
+    {{ with .Params.manuscript }}
+      {{ $pdf := $.Resources.GetMatch . }}
+      {{ if not $pdf }}{{ errorf "Missing manuscript PDF %q for %s" . $.Path }}{{ end }}
+      {{ with $pdf }}<p class="article-content md-content"><a href="{{ .RelPermalink }}">Read the manuscript (PDF)</a></p>{{ end }}
+    {{ end }}
     <div class="article-content md-content">{{ partial "anchored_headings.html" .Content }}</div>
   {{ else }}
     <div class="article-content general-content md-content">{{ partial "anchored_headings.html" .Content }}</div>
   {{ end }}
-  <footer class="article-footer">{{ partial "article-topics.html" . }}</footer>
+  <footer class="article-footer">
+    {{ with .Params.sourceDocument }}
+      {{ $source := $.Resources.GetMatch . }}
+      {{ if not $source }}{{ errorf "Missing source document %q for %s" . $.Path }}{{ end }}
+      {{ with $source }}<p><a href="{{ .RelPermalink }}" download>Download the original Word article</a></p>{{ end }}
+    {{ end }}
+    {{ with .Params.companionArticle }}<p><a href="{{ relref $ . }}">Read the formal manuscript</a></p>{{ end }}
+    {{ partial "article-topics.html" . }}
+  </footer>
 </article>
 {{ end }}

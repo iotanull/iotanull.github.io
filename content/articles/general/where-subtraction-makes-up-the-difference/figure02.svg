@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="compensation-figure" viewBox="0 0 480 550" role="img" aria-labelledby="compensation-figure-title compensation-figure-desc">
+  <title id="compensation-figure-title">Two losses, two ways to balance them</title>
+  <desc id="compensation-figure-desc">For progressions 0, 2, 4, 6 and 1, 4, 7, the shifted mixed baseline ends at 12. Both within-list difference rows contain 1 and 13 outside the baseline. The shifted mixed row contributes a new 14 beyond the baseline and both difference rows. The within-list sum rows share 1 outside the baseline, reducing the sum count by one. Both final counts are 15.</desc>
+  <style>
+  #compensation-figure text{font-family:system-ui,sans-serif;fill:#232c2c}
+  #compensation-figure .heading{font-size:21px;font-weight:750}
+  #compensation-figure .label{font-size:15px;font-weight:700}
+  #compensation-figure .body{font-size:14px}
+  #compensation-figure .tick{font-size:14px;fill:#425453;text-anchor:middle}
+  #compensation-figure .rule{stroke:#a0adaa;stroke-width:1}
+  #compensation-figure .dot{fill:#145b60}
+  #compensation-figure .main{fill:#145b60;font-weight:750}
+  #compensation-figure .warm{fill:#933e2a;font-weight:750}
+  #compensation-figure .plum{fill:#55416b;font-weight:750}
+  </style>
+  <rect width="480" height="550" rx="18" fill="#faf8f2"/>
+  <text x="24" y="35" class="heading">Two ways to balance two losses</text>
+  <text x="24" y="64" class="body">First list  0, 2, 4, 6</text>
+  <text x="256" y="64" class="body">Second list  1, 4, 7</text>
+  <g data-row="Mixed sums, after subtracting 1">
+    <text x="24" y="100" class="label">Baseline · mixed sums minus 1</text>
+    <path class="rule" d="M39 115H441"/>
+    <circle cx="65.8" cy="115" r="3.9" fill="#586c6b" data-value="0"/>
+    <circle cx="119.4" cy="115" r="3.9" fill="#586c6b" data-value="2"/>
+    <circle cx="146.2" cy="115" r="3.9" fill="#586c6b" data-value="3"/>
+    <circle cx="173.0" cy="115" r="3.9" fill="#586c6b" data-value="4"/>
+    <circle cx="199.8" cy="115" r="3.9" fill="#586c6b" data-value="5"/>
+    <circle cx="226.6" cy="115" r="3.9" fill="#586c6b" data-value="6"/>
+    <circle cx="253.4" cy="115" r="3.9" fill="#586c6b" data-value="7"/>
+    <circle cx="280.2" cy="115" r="3.9" fill="#586c6b" data-value="8"/>
+    <circle cx="307.0" cy="115" r="3.9" fill="#586c6b" data-value="9"/>
+    <circle cx="333.8" cy="115" r="3.9" fill="#586c6b" data-value="10"/>
+    <circle cx="387.4" cy="115" r="3.9" fill="#586c6b" data-value="12"/>
+  </g>
+  <text x="39" y="137" class="tick">−1</text>
+  <text x="65.8" y="137" class="tick">0</text>
+  <text x="92.6" y="137" class="tick">1</text>
+  <text x="253.4" y="137" class="tick">7</text>
+  <text x="387.4" y="137" class="tick">12</text>
+  <text x="414.2" y="137" class="tick">13</text>
+  <text x="441" y="137" class="tick">14</text>
+
+  <rect x="12" y="152" width="456" height="205" rx="12" fill="#f0eee5"/>
+  <text x="24" y="178" class="label">Difference sheet · add 7</text>
+  <path d="M92.6 210V258 M414.2 210V258" stroke="#933e2a" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <g data-row="Within the first list">
+    <text x="24" y="205" class="body">Within the first list</text>
+    <path class="rule" d="M39 218H441"/>
+    <circle cx="92.6" cy="218" r="6" fill="#933e2a" data-value="1"/>
+    <circle cx="146.2" cy="218" r="3.9" fill="#586c6b" data-value="3"/>
+    <circle cx="199.8" cy="218" r="3.9" fill="#586c6b" data-value="5"/>
+    <circle cx="253.4" cy="218" r="3.9" fill="#586c6b" data-value="7"/>
+    <circle cx="307.0" cy="218" r="3.9" fill="#586c6b" data-value="9"/>
+    <circle cx="360.6" cy="218" r="3.9" fill="#586c6b" data-value="11"/>
+    <circle cx="414.2" cy="218" r="6" fill="#933e2a" data-value="13"/>
+  </g>
+  <g data-row="Within the second list">
+    <text x="24" y="247" class="body">Within the second list</text>
+    <path class="rule" d="M39 260H441"/>
+    <circle cx="92.6" cy="260" r="6" fill="#933e2a" data-value="1"/>
+    <circle cx="173.0" cy="260" r="3.9" fill="#586c6b" data-value="4"/>
+    <circle cx="253.4" cy="260" r="3.9" fill="#586c6b" data-value="7"/>
+    <circle cx="333.8" cy="260" r="3.9" fill="#586c6b" data-value="10"/>
+    <circle cx="414.2" cy="260" r="6" fill="#933e2a" data-value="13"/>
+  </g>
+  <g data-row="Shifted mixed row">
+    <text x="24" y="291" class="body">Shifted mixed row</text>
+    <path class="rule" d="M39 304H441"/>
+    <circle cx="119.4" cy="304" r="3.9" fill="#586c6b" data-value="2"/>
+    <circle cx="173.0" cy="304" r="3.9" fill="#586c6b" data-value="4"/>
+    <circle cx="199.8" cy="304" r="3.9" fill="#586c6b" data-value="5"/>
+    <circle cx="226.6" cy="304" r="3.9" fill="#586c6b" data-value="6"/>
+    <circle cx="253.4" cy="304" r="3.9" fill="#586c6b" data-value="7"/>
+    <circle cx="280.2" cy="304" r="3.9" fill="#586c6b" data-value="8"/>
+    <circle cx="307.0" cy="304" r="3.9" fill="#586c6b" data-value="9"/>
+    <circle cx="333.8" cy="304" r="3.9" fill="#586c6b" data-value="10"/>
+    <circle cx="360.6" cy="304" r="3.9" fill="#586c6b" data-value="11"/>
+    <circle cx="387.4" cy="304" r="3.9" fill="#586c6b" data-value="12"/>
+    <circle cx="441.0" cy="304" r="6" fill="#145b60" data-value="14"/>
+  </g>
+  <text x="24" y="335" class="body warm">−2  Shared 1 and 13</text>
+  <text x="456" y="335" text-anchor="end" class="body main">+1  New 14</text>
+
+  <rect x="12" y="369" width="456" height="139" rx="12" fill="#efebf2"/>
+  <text x="24" y="395" class="label">Sum sheet · subtract 1</text>
+  <path d="M92.6 428V471" stroke="#55416b" stroke-opacity=".65" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <g data-row="Within the first list">
+    <text x="24" y="418" class="body">Within the first list</text>
+    <path class="rule" d="M39 431H441"/>
+    <circle cx="39.0" cy="431" r="3.9" fill="#586c6b" data-value="-1"/>
+    <circle cx="92.6" cy="431" r="6" fill="#55416b" data-value="1"/>
+    <circle cx="146.2" cy="431" r="3.9" fill="#586c6b" data-value="3"/>
+    <circle cx="199.8" cy="431" r="3.9" fill="#586c6b" data-value="5"/>
+    <circle cx="253.4" cy="431" r="3.9" fill="#586c6b" data-value="7"/>
+    <circle cx="307.0" cy="431" r="3.9" fill="#586c6b" data-value="9"/>
+    <circle cx="360.6" cy="431" r="3.9" fill="#586c6b" data-value="11"/>
+  </g>
+  <g data-row="Within the second list">
+    <text x="24" y="460" class="body">Within the second list</text>
+    <path class="rule" d="M39 473H441"/>
+    <circle cx="92.6" cy="473" r="6" fill="#55416b" data-value="1"/>
+    <circle cx="173.0" cy="473" r="3.9" fill="#586c6b" data-value="4"/>
+    <circle cx="253.4" cy="473" r="3.9" fill="#586c6b" data-value="7"/>
+    <circle cx="333.8" cy="473" r="3.9" fill="#586c6b" data-value="10"/>
+    <circle cx="414.2" cy="473" r="3.9" fill="#586c6b" data-value="13"/>
+  </g>
+  <text x="456" y="495" text-anchor="end" class="body plum">+1  One fewer sum at shared 1</text>
+  <text x="24" y="534" class="label">15 distinct sums · 15 distinct differences</text>
+</svg>

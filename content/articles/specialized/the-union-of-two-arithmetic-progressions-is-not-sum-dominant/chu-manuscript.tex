@@ -1,0 +1,484 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.13in,headheight=14pt,headsep=20pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\ii}[2]{[#1,#2]_{\Z}}
+\newcommand{\Cout}{C_{\mathrm{out}}}
+
+\newcommand{\papertitle}{The Union of Two Arithmetic Progressions Is Not Sum-Dominant}
+\newcommand{\paperauthor}{IO}
+\title{\MakeUppercase{\papertitle}}
+\author{\MakeUppercase{\paperauthor}}
+\date{}
+\hypersetup{pdftitle={\papertitle},pdfauthor={\paperauthor}}
+
+\makeatletter
+\newcommand*{\ps@manuscript}{%
+  \let\@oddfoot\@empty
+  \let\@evenfoot\@empty
+  \def\@evenhead{\footnotesize\hfil\MakeUppercase{\papertitle}\hfil\llap{\thepage}}%
+  \def\@oddhead{\footnotesize\rlap{\thepage}\hfil\MakeUppercase{\paperauthor}\hfil}%
+}
+\makeatother
+\pagestyle{manuscript}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+We prove Chu's conjecture that the union \(A\) of two finite arithmetic
+progressions satisfies \(\card{A+A}\le\card{A-A}\). For coprime integer
+steps, an exact counting identity reduces the comparison to the points
+where the two pure difference progressions intersect outside a normalized
+mixed sumset. We bound this loss by mixed differences beyond that sumset
+that avoid the pure components, together with a pure-sum overlap term.
+Residue classes handle the remaining
+integer steps, and a finite rational linear model gives the real case.
+\end{abstract}
+
+\section{Introduction}
+
+For finite sets \(X,Y\subset\R\), write \(X\pm Y=\{x\pm y:x\in X,\ y\in Y\}\).
+A finite set \(A\) is sum-dominant if \(\card{A+A}>\card{A-A}\).
+Chu conjectured in the setting of nonnegative integers that a union of two
+arithmetic progressions cannot be sum-dominant \cite[Conjecture~17]{chu2019}.
+He later proved the equal-step case over the reals
+\cite[Theorem~1.1]{chu2020}. Kumar, Mohan, and Pandey proved the case of
+strictly separated progressions and treated progressions with overlapping ranges
+under several additional hypotheses \cite[Theorems~1 and~2]{kmp2026}.
+We prove the full inequality.
+
+\begin{theorem}\label{thm:main}
+If \(A\) is the union of two finite arithmetic progressions in \(\R\), then
+\(\card{A+A}\le\card{A-A}\).
+\end{theorem}
+
+The central estimate is Proposition~\ref{prop:comp}. When the step sizes
+are coprime, the intersection of the two pure difference progressions lies
+in one residue class modulo the product of the steps. At small center
+displacement, the two endpoints of that intersection are the only
+possible losses in the mixed sumset. If both are lost, a crossed pair
+of CRT representatives supplies an overlap on the sum side.
+At larger displacements we assign the losses to distinct mixed differences
+beyond the mixed sumset's upper endpoint.
+
+\section{An exact counting identity}
+
+Write \(\ii{l}{u}=[l,u]\cap\Z\), where \([l,u]\) without the subscript
+denotes the real interval. Translation and scaling by a nonzero
+factor preserve both cardinalities. We can therefore use the form
+\(X=a\ii{0}{N}\), \(Y=h+b\ii{0}{M}\), and \(A=X\cup Y\), where
+\(a,b>0\), \(N,M\in\Z_{\ge0}\), and \(h\in\R\).
+A singleton can be written with any positive step. If a progression
+is empty, the result follows because a single progression is symmetric
+about its center and reflection takes its sums to a translate of its
+differences. The empty union gives equality.
+
+Set
+\[
+S=a\ii{0}{N}+b\ii{0}{M},\qquad U=aN,\quad V=bM,\quad H=U+V.
+\]
+\begin{align*}
+e&=h+V, & d&=2e-H=2h+V-U,\\
+P&=-h+a\ii{0}{2N}, & Q&=h+b\ii{0}{2M}=e+b\ii{-M}{M},\\
+R&=P+d=e+a\ii{-N}{N}. &&
+\end{align*}
+The mixed sumset \(S\) is symmetric under \(x\mapsto H-x\).
+Substitution gives
+\begin{equation}\label{eq:unions}
+\begin{aligned}
+(A+A)-h &= S\cup P\cup Q,\\
+(A-A)+e &= S\cup(S+d)\cup R\cup Q .
+\end{aligned}
+\end{equation}
+For the second equality, \((X-Y)+e=S\) follows by reversing the index
+in \(Y\), and \((Y-X)+e=2e-S=S+d\).
+
+\begin{lemma}\label{lem:identity}
+With \(T=(S+d)\setminus S\), \(D=(R\cap Q)\setminus S\), and
+\(E_0=(P\cap Q)\setminus S\), one has
+\[
+\card{A-A}-\card{A+A}=\card{T\setminus(R\cup Q)}-\card{D}+\card{E_0}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put \(F=S\cup P\), \(G=S\cup Q\). The two unions in
+\eqref{eq:unions} are \(F\cup G\) and \((F+d)\cup G\), so the defect
+is \(\card{F\cap G}-\card{(F+d)\cap G}\).
+The first intersection has size \(\card S+\card{E_0}\).
+Split the second intersection according to membership in \(S\) and
+in \(S+d\). The part in both is \(S\cap(S+d)\). The part only in \(S\)
+is \(R\cap (S\setminus(S+d))\), whose size is \(\card{R\cap T}\)
+by reflection about \(e\). This reflection fixes \(R\) and swaps \(S\)
+and \(S+d\). The part only in \(S+d\) is \(Q\cap T\). The part in neither
+is \((R\cap Q)\setminus(S\cup(S+d))\).
+Subtracting these four counts gives the formula, since the overlap
+\(R\cap Q\cap T\) and the last part together partition \(D\).
+\end{proof}
+
+\section{Coprime integer steps}
+
+In this section \(a,b\) are coprime positive integers and \(h\in\Z\).
+The reflection \(x\mapsto U-x\) fixes \(X\) as a set and changes the
+starting point of \(Y\) to \(U-h-V\), with the same step \(b\).
+It changes \(d\) to \(-d\). To prove the inequality for \(A\) we may
+thus assume \(d\ge0\). Define
+\[
+\Cout=\bigl((S+d)\setminus(R\cup Q)\bigr)\cap(H,\infty).
+\]
+Every point of \(\Cout\) belongs to \(T\setminus(R\cup Q)\).
+
+\begin{proposition}\label{prop:comp}
+For the coprime integer parameters above with \(d\ge0\),
+\[
+\card D\le \card{\Cout}+\card{E_0}.
+\]
+Consequently \(\card{A+A}\le\card{A-A}\).
+\end{proposition}
+
+\subsection{The mixed residue classes}
+
+Set \(L=ab\) and
+\(K=\min\{\lfloor N/b\rfloor,\lfloor M/a\rfloor\}\).
+Then
+\begin{equation}\label{eq:common}
+R\cap Q=e+L\ii{-K}{K}.
+\end{equation}
+When \(K\ge1\), all residue classes modulo \(L\) meet \(S\). For any
+integer \(z\), there are unique \(0\le i_z<b\), \(0\le j_z<a\)
+such that \(ai_z+bj_z\equiv z\pmod L\), by the Chinese remainder
+theorem. Put \(\mu(z)=ai_z+bj_z\) and
+\(\Gamma=a\Z_{\ge0}+b\Z_{\ge0}\). The portion of \(\Gamma\) in this
+class consists of \(\mu(z)+kL\) for \(k\in\Z_{\ge0}\), since the two
+indices in a representation are \(i_z+bI\) and \(j_z+aJ\) with
+\(I,J\ge0\). We have \(\mu(z)\le 2L-a-b\). If \(z<\mu(z)\),
+the congruence forces \(z\le\mu(z)-L\le L-a-b\). Hence every
+integer greater than \(L-a-b\) belongs to \(\Gamma\).
+
+In \(S\), the same indices range over
+\[
+0\le I\le\left\lfloor\frac{N-i_z}{b}\right\rfloor,\qquad
+0\le J\le\left\lfloor\frac{M-j_z}{a}\right\rfloor .
+\]
+For \(K\ge1\) both ranges are nonempty and \(I+J\) fills an
+integer interval starting at zero. Thus the class in \(S\) runs
+without gaps at spacing \(L\) from \(\mu(z)\) to \(H-\mu(H-z)\),
+where the last endpoint follows by symmetry. In particular,
+\begin{equation}\label{eq:membership}
+z\in S\quad\Longleftrightarrow\quad z,\ H-z\in\Gamma
+\qquad (K\ge1).
+\end{equation}
+
+\subsection{The top point and the unit-step case}
+
+If \(d=0\), then \(P=R\) and \(D=E_0\). Henceforth take \(d>0\).
+Whenever \(D\ne\varnothing\), \(2e=H+d\) is in \(\Cout\).
+Indeed, \(H\in S\), and if \(2e\in R\), then \(e\in a\ii{0}{N}\).
+Every \(e+jL\) with \(-K\le j\le0\) would belong to \(a\ii{0}{N}\)
+because \(e\ge H/2\ge KL\) and \(a\mid L\). For \(0\le j\le K\)
+we could write \(e+jL\) as \(e\in a\ii{0}{N}\) plus
+\(jL\in b\ii{0}{M}\). This would put all of \eqref{eq:common} in \(S\).
+If \(2e\in Q\), the argument exchanges the summands of \(S\).
+This proves the claim about the top point. It also proves the proposition
+when \(\card D\le1\), including \(K=0\).
+
+For the remaining cases \(K\ge1\), let
+\[
+U_*=U-KL,\qquad V_*=V-KL,\qquad
+c=e-KL=\frac{U_*+V_*+d}{2},\qquad
+w=H-e-KL=c-d .
+\]
+Thus \(c\ge0\) and \(w\ge-d/2\).
+For every \(0\le j\le 2K\), \(jL\in S\) because \(j\) is a sum of
+two nonnegative integers at most \(K\). More generally, if
+\(t\in S\) and \(0\le t<d\), symmetry of \(S\) implies
+\begin{equation}\label{eq:witness}
+2e-t\in (S+d)\cap(H,\infty).
+\end{equation}
+It belongs to \(\Cout\) exactly when \(e-t\) is in neither
+\(a\ii{-N}{N}\) nor \(b\ii{-M}{M}\).
+
+If \(a=1\), then \(N\ge b\) and the integer intervals
+\(bj+\ii{0}{N}\), \(0\le j\le M\), fill \(S=\ii{0}{H}\).
+If \(b=1\) the same conclusion follows by exchanging the summands.
+A missing point \(x=e+KL-jL\) of \eqref{eq:common} must exceed \(H\)
+because the common progression starts at \(c\ge0\).
+Then \(e-jL>H-KL\ge\max(U,V)\) and
+\(jL<e+KL-H\le d/2\). Apply \eqref{eq:witness} with \(t=jL\).
+The resulting points lie in \(\Cout\) and are distinct for distinct
+missing points. This proves the unit-step case, including \(a=b=1\).
+
+\subsection{Nonunit steps and small displacement}
+
+Assume \(a,b>1\) and \(0<d<a+b\). Coprimality gives \(a+b<L\).
+Here \(c+L,w+L>L-a-b\). Every interior point of \eqref{eq:common}
+is at least \(c+L\), and its reflection in \(H/2\) is at least \(w+L\).
+By \eqref{eq:membership} only the two endpoints can be missing.
+The lower one is missing exactly when \(c\notin\Gamma\), since
+its reflection is \(w+2KL>L-a-b\). The upper one is missing
+exactly when \(w\notin\Gamma\), since it is \(c+2KL>L-a-b\).
+
+Suppose both endpoints are missing. For \(s=c,w\), the point \(s\) is
+outside \(\Gamma\) and \(s+L\) is in \(\Gamma\). The first representable
+point in the class must be exactly \(s+L\), giving
+\begin{equation}\label{eq:twogaps}
+\mu(c)=c+L,\qquad \mu(w)=w+L.
+\end{equation}
+Write their canonical pairs as \((i,j)\) and \((p,q)\).
+Let \(i_0\) be the remainder of \(N\) modulo \(b\), and \(j_0\)
+the remainder of \(M\) modulo \(a\). Since \(c+w=U_*+V_*\),
+reduction modulo \(b\) and \(a\) gives
+\[
+i+p=i_0+b\varepsilon,\qquad j+q=j_0+a\eta,
+\qquad \varepsilon,\eta\in\{0,1\}.
+\]
+Write \(U_*=ai_0+uL\) and \(V_*=bj_0+vL\) with \(u,v\ge0\)
+integers. Adding \eqref{eq:twogaps} gives
+\(\varepsilon+\eta=2+u+v\). Thus both carries are one, \(u=v=0\),
+and \(U_*,V_*<L\). Since \(h=(U_*-V_*+d)/2\), both
+\(\card{h}\) and \(\card{h-d}\) are strictly less than \(L\).
+
+Define the crossed values
+\[
+z=ai+bq-L,\qquad z'=ap+bj-L .
+\]
+They are below their canonical minima and hence outside \(\Gamma\).
+They satisfy \(z,z'\ge -L\) and \(z+z'=H-2KL\).
+The pure-sum intersection \(P\cap Q\) is the set of integers in
+\([\,\card{h},H-\card{h-d}\,]\) satisfying
+\(x\equiv-h\pmod a\) and \(x\equiv h\pmod b\). This is obtained
+by intersecting the hulls \([-h,2U-h]\) and \([h,2V+h]\) and
+imposing their respective step congruences.
+Using the carry identities, \(c=h+V_*\) and \(w=h-d+V_*\) give
+\begin{align*}
+z+h&=a(2i-b), & z-h&=b(2q-a),\\
+z'+(h-d)&=a(2p-b), & z'-(h-d)&=b(2j-a).
+\end{align*}
+If \(i\ge b/2\) and \(q\ge a/2\), the first line places \(z\) in the
+required congruence classes and gives \(z\ge\card{h}\). Also
+\(H-z=2KL+z'\ge L>\card{h-d}\). Thus \(z\in E_0\).
+If \(p\ge b/2\) and \(j\ge a/2\), the second line gives
+\(z'\ge\card{h-d}\) and the congruences of \(H-(P\cap Q)\),
+since \(H+h-d\equiv-h\pmod a\) and \(H-h+d\equiv h\pmod b\).
+Also \(H-z'=2KL+z\ge L>\card{h}\). Thus \(H-z'\in P\cap Q\),
+and \(H-z'\notin S\) by symmetry and \(z'\notin\Gamma\).
+
+At least one of these crossings meets its two thresholds.
+Indeed, \(i+p\ge b\) and \(j+q\ge a\), so at least one index of
+each coordinate is at or above half its modulus. If neither crossing
+qualifies, the indices at or above the thresholds must be in the same
+original pair, and the other pair is strictly below both thresholds.
+The differences of the two coordinates then have the same sign and
+nonzero integer magnitudes. This gives
+\(\card{c-w}=\card{a(i-p)+b(j-q)}\ge a+b\), contrary to \(c-w=d<a+b\).
+There is therefore a point of \(E_0\) whenever both endpoints are
+missing. The top point of \(\Cout\) pays the other loss.
+
+\subsection{Nonunit steps and large displacement}
+
+Assume \(a,b>1\) and \(d\ge a+b\). Call a point of \(D\) a lower
+or upper loss according as it lies below or above the part of \(S\)
+in its residue class modulo \(L\). This part is nonempty. By
+\eqref{eq:membership}, the tests for the two types are
+\(x\notin\Gamma\) and \(H-x\notin\Gamma\), respectively.
+There is at most one lower loss, at \(c\), since \(c\ge0\) and
+\(c+L>L-a-b\).
+
+Index the upper losses by \(j\in\ii{0}{2K}\), so \(x=e+KL-jL\).
+For \(jL<d\), take \(t=jL\) in \eqref{eq:witness}.
+If the resulting point were in \(R\), then \(e-t\in a\ii{-N}{N}\).
+The largest \(y\in a\ii{0}{N}\) congruent to \(e-t\) modulo \(L\)
+exists because \(N\ge b\). It satisfies \(y\ge e-t\), since for
+\(e-t\ge0\) that value is eligible, and otherwise \(y\ge0\).
+Then \(y+KL\in S\), lies in the class of \(x\), and is at least \(x\).
+This contradicts an upper loss. The same argument excludes \(Q\)
+by interchanging the two summands of \(S\). The assignments for distinct
+indices are distinct.
+
+If there is a lower loss, neither step divides \(e\), since
+otherwise \(c\ge0\) is divisible by that step and belongs to \(\Gamma\).
+Take \(t=a\) or \(t=b\) in \eqref{eq:witness}. Both belong to \(S\)
+and are strictly less than \(d\). The candidate for \(t=a\) avoids
+\(R\), and can meet \(Q\) only if \(e\equiv a\pmod b\).
+The candidate for \(t=b\) avoids \(Q\), and can meet \(R\) only if
+\(e\equiv b\pmod a\). If both are blocked, then
+\(c\equiv e\equiv a+b\pmod L\). As \(0<a+b<L\) and \(c\ge0\),
+this would give \(c\in\Gamma\). Hence one of the two candidates is
+available, distinct from all assignments with \(t=jL\).
+
+It remains to treat configurations having an upper loss with \(jL\ge d\).
+For any such loss,
+\[
+\frac{jL}{2}\ \le\ w+jL=H-x\ \le\ L-a-b .
+\]
+The first inequality uses \(w\ge-d/2\) and the second uses
+\(H-x\notin\Gamma\). Thus \(j=1\) and \(d\le L\).
+Also \(L-d/2\le w+L\le L-a-b\), so \(d\ge 2(a+b)\).
+In this configuration every index \(j\ge2\) satisfies \(jL\ge d\)
+and cannot be an upper loss. There are therefore at most two upper
+losses, and at most one lower loss.
+
+In this exceptional configuration neither step divides \(e\).
+Indeed, put \(f=w+L=H-e-KL+L\), which is outside \(\Gamma\).
+If \(a\mid e\), let \(j_0\) be the remainder of \(M\) modulo \(a\).
+Then \(f\equiv bj_0\pmod a\), \(bj_0<L\), and \(V_*\ge bj_0\).
+Since \(d\le L\),
+\[
+f=\frac{U_*+V_*+2L-d}{2}\ge\frac{bj_0+L}{2}>bj_0.
+\]
+This expresses \(f\) as \(bj_0\) plus a nonnegative multiple of \(a\),
+contrary to \(f\notin\Gamma\). Interchanging \(a\) and \(b\) excludes
+\(b\mid e\) by the same argument.
+
+Choose one \(t\) from \(\{a,2a\}\) and one from \(\{b,2b\}\).
+For the first pair both candidates avoid \(R\), and at most one
+meets \(Q\), since \(a,2a\) have distinct residues modulo \(b\).
+For the second pair both avoid \(Q\) and at most one meets \(R\).
+The pairs are disjoint by coprimality and \(a,b>1\). All four values
+belong to \(S\) and lie strictly between \(0\) and \(d\), since
+\(N\ge b\ge2\), \(M\ge a\ge2\), and \(d\ge2(a+b)\).
+The two selected points and the top point from \(t=0\) are distinct
+members of \(\Cout\) and cover all losses in this configuration.
+
+This finishes the proof of Proposition~\ref{prop:comp} in all cases.
+
+\section{The integer theorem}
+
+Now let \(a,b\) be arbitrary positive integers and \(h\in\Z\).
+Put \(g=\gcd(a,b)\) and let \(r\) be the order of \(h\) modulo \(g\).
+If \(r=1\), scaling by \(1/g\) gives coprime steps and an integer
+offset. Proposition~\ref{prop:comp}, after reflection when required,
+applies.
+
+If \(r\ge3\), the pure and mixed sum components occupy three distinct
+classes \(0,h,2h\) modulo \(g\). The mixed differences occupy distinct
+classes \(h,-h\), both different from the zero class of the pure
+differences. Each pure sum and its corresponding pure difference
+have the same size. The mixed sum and each mixed difference have size
+\(\card S\) by index reversal. Hence
+\[
+\card{A-A}-\card{A+A}=\card S-\card{(X-X)\cap(Y-Y)}\ge0.
+\]
+Here \(0,a,\ldots,aN,aN+b,\ldots,aN+bM\) gives \(N+M+1\)
+distinct points of \(S\), and the intersection has at most
+\(2\min(N,M)+1\) points.
+
+If \(r=2\), then \(g\) is even and \(h/(g/2)\) is odd. Division by
+\(g/2\) leaves two even steps. We use the following parity argument,
+included to cover this case without additional hypotheses.
+
+\begin{lemma}\label{lem:parity}
+If \(u,v\) are positive integers, \(t\) is odd, and \(N,M\ge0\) are
+integers, the union \(2u\ii{0}{N}\cup(t+2v\ii{0}{M})\)
+is not sum-dominant.
+\end{lemma}
+
+\begin{proof}
+Write \(B=u\ii{0}{N}+v\ii{0}{M}\), \(H_0=uN+vM\), and
+\(\delta=t+vM-uN\). Divide the even pure sums and differences by two.
+The intersections of their respective pure components have sizes
+\[
+I_+=\card{u\ii{-N}{N}\cap(\delta+v\ii{-M}{M})},
+\qquad
+I_-=\card{u\ii{-N}{N}\cap v\ii{-M}{M}} .
+\]
+For \(I_+\) the displayed form comes from translating the scaled pure
+sums by \(-uN\). The odd mixed sums have size \(\card B\). Reversing
+one index in each mixed difference set gives \(-t-2vM+2B\) and
+\(t-2uN+2B\). Their shifts differ by \(2\delta\), so the defect is
+\(I_+-I_-+\card{(B+\delta)\setminus B}\).
+
+If \(q=\gcd(u,v)\) does not divide \(t\), then \(I_+=0\) and
+\(B,B+\delta\) are in distinct classes modulo \(q\). The increasing
+path used above gives \(\card B\ge I_-\). If \(q\mid t\), division by
+\(q\) preserves oddness of the offset and reduces to \(\gcd(u,v)=1\).
+In that normalization let \(s=\card\delta\), \(L_0=uv\), and
+\(K_0=\min(\lfloor N/v\rfloor,\lfloor M/u\rfloor)\).
+For \(s=0\) the two intersection counts coincide. For \(s>H_0\)
+the translated mixed sets are disjoint and \(\card B\ge I_-\).
+For \(K_0=0\) and \(s>0\), \(I_-=1\), and translation of a finite
+nonempty set by a nonzero amount gives at least one new point.
+
+Assume \(K_0\ge1\) and \(1\le s\le H_0\). Then \(I_-=2K_0+1\).
+For \(I_+\) there is one CRT class modulo \(L_0\). The two pure
+hulls contain intervals of radius \(K_0L_0\) centered at 0 and
+\(\delta\). If \(s\le2K_0L_0\), their intersection has span
+\(2K_0L_0-s\), so it contains at least \(2K_0-\lceil s/L_0\rceil\)
+points in that class. The same lower bound is automatic when
+\(s>2K_0L_0\). It follows that
+\begin{equation}\label{eq:paritybound}
+I_--I_+\le \lceil s/L_0\rceil+1.
+\end{equation}
+
+For \(u,v>1\), the set \(B\) contains \(0,u,v\) and omits 1.
+It cannot be a single chain of step \(s\), since that would force \(s\)
+to divide \(u,v\), hence \(s=1\), with 1 in the chain. Each maximal
+chain of step \(s\) contributes a distinct new endpoint under a shift
+by \(s\). This gives at least two new points, proving the inequality
+for \(s\le L_0\). The number of new points is the same for either
+shift sign, since the intersection with the translate has the same size.
+For \(s>L_0\), there are exactly \((u-1)(v-1)\) holes in
+\(\ii{0}{H_0}\setminus B\). Indeed the \(v\)-index has the form \(r+uj\)
+for \(0\le r<u\), \(0\le j\le\lfloor(M-r)/u\rfloor\). The corresponding
+class has \(N+1+v\lfloor(M-r)/u\rfloor\) points because the intervals
+\(vj+\ii{0}{N}\) overlap or touch. Summing gives
+\(u(N+1)+v(M+1-u)=H_0+1-(u-1)(v-1)\).
+In the \(s\)-point strip above \(H_0\), the number of new points
+is at least \(s-(u-1)(v-1)\), by counting the strip's preimages.
+Writing \(s=L_0+k\) with \(k\ge1\) gives
+\(k+u+v-1\ge \lceil s/L_0\rceil+1\), as needed.
+
+If exactly one of \(u,v\) is one, relabel and translate the union
+to take \(u=1\) without changing \(s\). Then \(B=\ii{0}{H_0}\)
+and the boundary has size \(s\). For \(s\ge2\),
+\(\lceil s/v\rceil+1\le s\). For \(s=1\), translate the unit-step
+interval in the intersection defining \(I_+\) by \(-\delta\)
+relative to the one defining \(I_-\). This removes at most one
+point of the interval, giving \(I_--I_+\le1\).
+If both steps are one, the same interval argument gives
+\(I_--I_+\le s\) for every \(s\le H_0\).
+\end{proof}
+
+These three cases exhaust the possible orders of \(h\) modulo \(g\).
+
+\section{Real progressions}
+
+Nathanson's finite modeling theorem preserves both sum and difference
+counts \cite[Theorem~5]{nathanson2018}. We give a direct model here that
+also makes the progression parameters integral with positive steps.
+With the normalized real parameters \(a,b,h\) from Section~2, let
+\(W=\operatorname{span}_{\Q}\{a,b,h\}\), and choose a rational basis
+of \(W\). The inclusion \(W\hookrightarrow\R\) corresponds to a real
+linear functional on the coordinate vectors. The conditions that the
+functional take positive values on \(a,b\), and distinct values on
+each pair of distinct elements of \(A+A\) and of \(A-A\), hold on an
+open neighborhood of this functional. There are finitely many
+conditions. Choose a functional with rational coordinates in the
+neighborhood. Clearing denominators gives integer values on
+\(a,b,h\), with positive steps. Equal sums and differences remain
+equal by linearity, and the chosen inequalities prevent new
+coincidences within either operation set. The image of \(A\) is
+therefore a union of two finite integer progressions with exactly
+the same sum and difference counts. The integer theorem proves
+Theorem~\ref{thm:main}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\section*{Citation}
+\noindent \paperauthor. \emph{\papertitle}. Manuscript, 2026.\\
+\href{https://iotanull.github.io/articles/the-union-of-two-arithmetic-progressions-is-not-sum-dominant/}{%
+  \nolinkurl{https://iotanull.github.io/articles/}\\*
+  \nolinkurl{the-union-of-two-arithmetic-progressions-is-not-sum-dominant/}}
+\end{document}

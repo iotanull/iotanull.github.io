@@ -20,7 +20,7 @@
 <section class="recent-writing" aria-labelledby="recent-title">
   <div class="section-heading-row"><h2 id="recent-title">Recent writing</h2><a href="{{ "/archive/" | relURL }}">Full archive →</a></div>
   {{ $pages := where site.RegularPages "Section" "articles" }}
-  {{ $pages = where $pages "Params.articleType" "general" }}
+  {{ $pages = where $pages "Params.articleType" "in" (slice "general" "specialized") }}
   {{ $paginator := .Paginate $pages }}
   <div class="writing-list">{{ range $paginator.Pages }}{{ partial "article-list-item.html" . }}{{ end }}</div>
   {{ if gt $paginator.TotalPages 1 }}<nav class="pagination" aria-label="Pagination">{{ with $paginator.Prev }}<a href="{{ .URL }}">← Newer</a>{{ end }}{{ with $paginator.Next }}<a href="{{ .URL }}">Older →</a>{{ end }}</nav>{{ end }}
