@@ -5,7 +5,6 @@ description: "Two evenly spaced lists can produce a surprisingly tangled set of 
 dek: "Two evenly spaced lists can produce a surprisingly tangled set of sums and differences. A proposed proof of Chu’s conjecture shows how to keep count when the results overlap."
 articleType: "general"
 topics: ["Mathematics", "Additive Combinatorics"]
-sourceDocument: "chu-article.docx"
 companionArticle: "/articles/specialized/the-union-of-two-arithmetic-progressions-is-not-sum-dominant"
 ---
 

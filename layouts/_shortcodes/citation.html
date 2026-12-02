@@ -4,5 +4,10 @@
   <div class="citation-heading"><h2 id="citation-title">Cite this article</h2><button type="button" data-copy-citation aria-live="polite">Copy citation</button></div>
   {{ with $citation }}<p class="citation-text">{{ . }}</p>{{ end }}
   {{ with $bibtex }}<details><summary>BibTeX</summary><pre><code>{{ . }}</code></pre></details>{{ end }}
+  {{ with .Page.Params.manuscript }}
+    {{ $pdf := $.Page.Resources.GetMatch . }}
+    {{ if not $pdf }}{{ errorf "Missing manuscript PDF %q for %s" . $.Page.Path }}{{ end }}
+    {{ with $pdf }}<p><a href="{{ .RelPermalink }}">Manuscript PDF</a></p>{{ end }}
+  {{ end }}
 </section>
 {{- end }}
