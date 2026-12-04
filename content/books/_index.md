@@ -1,4 +1,4 @@
 ---
 title: "Books"
-description: "Persian translations of books on science, history, and ideas."
+description: "Original books and Persian translations on science, history, and ideas."
 ---

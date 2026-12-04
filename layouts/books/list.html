@@ -1,5 +1,12 @@
 {{ define "main" }}
 <header class="page-intro"><h1>{{ .Title }}</h1><p>{{ .Description }}</p></header>
+{{ $originals := where .RegularPagesRecursive "Params.role" "original" }}
+{{ if $originals }}
+<section class="book-section" aria-labelledby="original-books">
+  <h2 id="original-books">Original Books</h2>
+  <div class="book-list">{{ range $originals.ByDate.Reverse }}{{ partial "book-row.html" . }}{{ end }}</div>
+</section>
+{{ end }}
 {{ $translations := where .RegularPagesRecursive "Params.role" "translation" }}
 <section class="book-section" aria-labelledby="translations"><h2 id="translations">Translations</h2>
   {{ if $translations }}<div class="book-list">{{ range $translations.ByDate.Reverse }}{{ partial "book-row.html" . }}{{ end }}</div>{{ else }}<p class="empty-note">No translations have been added yet.</p>{{ end }}
